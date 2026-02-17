@@ -1,0 +1,94 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stage Platform - Accueil</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <style>
+        /* Petit style inline pour visualiser rapidement */
+        body { font-family: Arial, sans-serif; margin:0; padding:0; }
+        header { background:#4CAF50; color:white; padding:20px; text-align:center; }
+        nav { background:#333; }
+        nav a { color:white; margin:0 15px; display:inline-block; padding:14px 0; text-decoration:none; }
+        nav a:hover { background:#555; }
+        section { padding:50px 20px; max-width:1000px; margin:auto; }
+        .hero { background:#f4f4f4; text-align:center; padding:60px 20px; }
+        .cards { display:flex; flex-wrap:wrap; gap:20px; justify-content:center; }
+        .card { background:white; border:1px solid #ccc; padding:20px; width:250px; box-shadow:0 2px 5px rgba(0,0,0,0.1); }
+        footer { background:#222; color:white; text-align:center; padding:20px; }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>Stage Platform</h1>
+        <p>Votre portail pour trouver des stages et suivre vos candidatures</p>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <a href="/">Accueil</a>
+        <a href="/offres/offres/">Offres</a>
+        {% if user.is_authenticated %}
+            <a href="">Bonjour, {{ user.username }}!</a>
+            <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit">Déconnexion</button>
+            </form>
+        {% else %}
+            <a href="/accounts/register/">S'inscrire</a>
+            <a href="/login/">Connexion</a>
+        {% endif %}
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <h2>Trouvez votre stage idéal</h2>
+        <p>Recherchez facilement des stages selon vos compétences et votre niveau d’étude.</p>
+        <a href="/offres/offres/" style="background:#4CAF50; color:white; padding:10px 20px; text-decoration:none; border-radius:5px;">Voir les offres</a>
+    </section>
+
+    <!-- AVANTAGES / FEATURES -->
+    <section>
+        <h2>Pourquoi choisir notre plateforme ?</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Offres vérifiées</h3>
+                <p>Toutes les offres sont validées par nos recruteurs partenaires.</p>
+            </div>
+            <div class="card">
+                <h3>Suivi facile</h3>
+                <p>Suivez vos candidatures et leur statut en temps réel.</p>
+            </div>
+            <div class="card">
+                <h3>Notifications</h3>
+                <p>Recevez des alertes pour les nouvelles offres correspondant à votre profil.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TÉMOIGNAGES (placeholder) -->
+    <section>
+        <h2>Ce que nos utilisateurs disent</h2>
+        <div class="cards">
+            <div class="card">
+                <p>"Grâce à cette plateforme, j'ai trouvé mon stage rapidement et facilement !"</p>
+                <p><strong>- Étudiant</strong></p>
+            </div>
+            <div class="card">
+                <p>"La gestion des candidatures est claire et pratique."</p>
+                <p><strong>- Recruteur</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Stage Platform. Tous droits réservés.</p>
+    </footer>
+
+</body>
+</html>

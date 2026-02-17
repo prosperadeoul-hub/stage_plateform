@@ -1,0 +1,11 @@
+  /* Petit style inline pour visualiser rapidement */
+        body { font-family: Arial, sans-serif; margin:0; padding:0; }
+        header { background:#4CAF50; color:white; padding:20px; text-align:center; }
+        nav { background:#333; }
+        nav a { color:white; margin:0 15px; display:inline-block; padding:14px 0; text-decoration:none; }
+        nav a:hover { background:#555; }
+        section { padding:50px 20px; max-width:1000px; margin:auto; }
+        .hero { background:#f4f4f4; text-align:center; padding:60px 20px; }
+        .cards { display:flex; flex-wrap:wrap; gap:20px; justify-content:center; }
+        .card { background:white; border:1px solid #ccc; padding:20px; width:250px; box-shadow:0 2px 5px rgba(0,0,0,0.1); }
+        footer { background:#222; color:white; text-align:center; padding:20px; }

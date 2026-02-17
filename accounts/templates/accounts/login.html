@@ -1,0 +1,13 @@
+<h2>Connexion</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Se connecter</button>
+</form>
+
+<a href="/accounts/register/">Créer un compte</a>
+
+{% if form.errors %}
+    <p>Veuillez corriger les erreurs ci-dessous.</p>
+{% endif %}
