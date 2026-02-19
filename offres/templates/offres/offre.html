@@ -1,1 +1,88 @@
-<h2>offre créé</h2>
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Offres de stage</title>
+    <link rel="stylesheet" href="{% static 'offres/css/offre.css' %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="container nav-content">
+        <h1 class="logo">StagePlatform</h1>
+        <div>
+            <a class="nav-link" href="{% url 'home' %}">Accueil</a>
+            {% if user.is_authenticated %}
+                <span class="user">Bonjour {{ user.username }}</span>
+            {% else %}
+                <a href="/login/" class="nav-link">Connexion</a>
+                <a href="/accounts/register/" class="nav-link btn-primary">S'inscrire</a>
+            {% endif %}
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <h2>Découvrez les meilleures offres de stage</h2>
+        <p>Trouvez l’opportunité qui correspond à votre profil.</p>
+    </div>
+</section>
+
+<section class="offres-section container">
+
+    {% if offres %}
+        <div class="offres-grid">
+            {% for offre in offres %}
+                <div class="offre-card">
+                    <div class="card-header">
+                        <h3>{{ offre.titre }}</h3>
+                        <span class="entreprise">{{ offre.entreprise }}</span>
+                    </div>
+
+                    <p class="description">
+                        {{ offre.description|truncatewords:25 }}
+                    </p>
+
+                    <div class="card-footer">
+                        <span class="location">📍 {{ offre.localisation }}</span>
+                        <span class="date">
+                            Publié le {{ offre.date_publication|date:"d M Y" }} <br> <br>
+                            Expire le {{ offre.date_expiration|date:"d M Y" }}
+                        </span>
+
+                    </div>
+
+                    {% if user.is_authenticated %}
+    {% if offre.id in deja_postule %}
+        <button class="btn-detail" disabled>Déjà postulé</button>
+    {% else %}
+        <a href="{% url 'postuler' offre.id %}" class="btn-detail">Postuler</a>
+    {% endif %}
+{% else %}
+    <a href="{% url 'login' %}" class="btn-detail">Connectez-vous pour postuler</a>
+{% endif %}
+
+
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="no-offres">
+            <h3>Aucune offre disponible pour le moment</h3>
+            <p>Revenez plus tard pour consulter les nouvelles opportunités.</p>
+        </div>
+    {% endif %}
+
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <p>© 2026 StagePlatform - Tous droits réservés</p>
+    </div>
+</footer>
+
+</body>
+</html>

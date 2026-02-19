@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Postuler</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'candidatures/css/postuler.css' %}">
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Postuler à : {{ offre.titre }} <br>
+        <span class="entreprise">Entreprise: {{ offre.entreprise }}</span>
+    </h2>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-group">
+            <label>CV :</label>
+            {{ form.cv }}
+        </div>
+        <div class="form-group">
+            <label>Lettre de motivation :</label>
+            {{ form.lettre_motivation }}
+        </div>
+        <button type="submit">Envoyer ma candidature</button>
+    </form>
+    <a href="{% url 'offre' %}" class="return-link">Retour aux offres</a>
+</div>
+
+</body>
+</html>
